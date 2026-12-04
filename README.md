@@ -131,3 +131,11 @@ SnapCraft collects **no telemetry, analytics, or user data**.
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<div align="center">
+
+Built with 💖 by **LatticeVoid**
+
+</div>
