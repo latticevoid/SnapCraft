@@ -1,0 +1,12 @@
+{
+  "name": "snapcraft-screenshot-extension",
+  "version": "1.0.0",
+  "description": "Single-codebase cross-browser (Firefox & Chromium) website screenshot extension with smooth capture, region/element selection, full-page scrolling, and annotation editor.",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

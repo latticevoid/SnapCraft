@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapCraft Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../assets/icons/icon-48.png" alt="SnapCraft" class="brand-icon">
+        <div>
+          <h1>SnapCraft Settings</h1>
+          <p>Customize capture behavior, output quality, and shortcuts for Firefox &amp; Chromium.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="save-status" class="save-status">Saved</span>
+        <button id="reset-btn" class="btn-secondary">Reset Defaults</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Output &amp; Saving</h2>
+
+        <label class="row">
+          <div>
+            <div class="label">Default Image Format</div>
+            <div class="hint">PNG is lossless; JPEG and WebP produce smaller files.</div>
+          </div>
+          <select id="format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Compression Quality (<span id="quality-label">92%</span>)</div>
+            <div class="hint">Applies to JPEG and WebP exports.</div>
+          </div>
+          <input id="quality" type="range" min="10" max="100" value="92">
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Capture Resolution</div>
+            <div class="hint">Native keeps full Retina/HiDPI sharpness.</div>
+          </div>
+          <select id="captureScale">
+            <option value="native">Native (HiDPI / Retina)</option>
+            <option value="1x">Standard (1x CSS pixels)</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">After Capture</div>
+            <div class="hint">Choose what happens right after taking a screenshot.</div>
+          </div>
+          <select id="afterCapture">
+            <option value="editor">Open Annotation Editor</option>
+            <option value="download">Download Immediately</option>
+            <option value="clipboard">Copy to Clipboard</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Ask Where to Save ("Save As")</div>
+            <div class="hint">Prompt for folder and filename on direct downloads.</div>
+          </div>
+          <input id="saveAs" type="checkbox">
+        </label>
+
+        <div class="row column">
+          <div>
+            <div class="label">Filename Template</div>
+            <div class="hint">Tokens: <code>{domain}</code>, <code>{title}</code>, <code>{mode}</code>, <code>{date}</code>, <code>{time}</code></div>
+          </div>
+          <input id="filenameTemplate" type="text" class="text-input">
+          <div class="preview">Preview: <strong id="filename-preview"></strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Full-Page Capture</h2>
+
+        <label class="row">
+          <div>
+            <div class="label">Scroll Settle Delay (<span id="delay-label">180ms</span>)</div>
+            <div class="hint">Wait time after each scroll for lazy images &amp; animations.</div>
+          </div>
+          <input id="fullPageDelay" type="range" min="50" max="800" step="10" value="180">
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Hide Sticky / Fixed Headers</div>
+            <div class="hint">Prevents floating navbars from repeating in stitched slices.</div>
+          </div>
+          <input id="hideFixedHeaders" type="checkbox">
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Hide Scrollbars</div>
+            <div class="hint">Temporarily hides page scrollbars during full-page capture.</div>
+          </div>
+          <input id="hideScrollbars" type="checkbox">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Selection Overlay</h2>
+
+        <label class="row">
+          <div>
+            <div class="label">Show Crosshair Guides</div>
+            <div class="hint">Full-screen alignment lines while positioning your selection.</div>
+          </div>
+          <input id="showCrosshairs" type="checkbox">
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Show Pixel Dimensions</div>
+            <div class="hint">Live width × height badge next to the selection box.</div>
+          </div>
+          <input id="showDimensions" type="checkbox">
+        </label>
+
+        <label class="row">
+          <div>
+            <div class="label">Enable Element Hover-Snap</div>
+            <div class="hint">Allow snapping to individual DOM elements on hover.</div>
+          </div>
+          <input id="enableElementSnap" type="checkbox">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Appearance &amp; Shortcuts</h2>
+
+        <label class="row">
+          <div>
+            <div class="label">Theme</div>
+            <div class="hint">Applies to Popup, Editor, and Settings pages.</div>
+          </div>
+          <select id="theme">
+            <option value="system">System Default</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+
+        <div class="shortcuts">
+          <div class="shortcut-item"><span>Capture Visible Area</span><kbd>Alt + Shift + V</kbd></div>
+          <div class="shortcut-item"><span>Select Area / Element</span><kbd>Alt + Shift + A</kbd></div>
+          <div class="shortcut-item"><span>Capture Full Page</span><kbd>Alt + Shift + F</kbd></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
